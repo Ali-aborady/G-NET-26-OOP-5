@@ -3,7 +3,9 @@ using System.Diagnostics.Metrics;
 using System.Drawing;
 using System.Reflection.Metadata;
 using System.Runtime.Intrinsics.X86;
+using System.Threading.Channels;
 using static System.Net.Mime.MediaTypeNames;
+using static System.Net.WebRequestMethods;
 
 namespace OOP5
 {
@@ -114,16 +116,51 @@ namespace OOP5
             #region Question 3
             //Explain the difference between a shallow copy and a deep copy.When would you use each one? What is the risk of using a shallow copy when the object has reference - type fields ?
 
-                // Deep Copy: A deep copy creates a new object and also recursively copies all objects referenced by the original object.This ensures that the copied object is fully independent of the original.
-                
-                // When to use:
-                
-                //Shallow Copy: Useful when you don't need to copy objects that the original object references (e.g., immutable objects or if the references are not going to be modified).
-                // Deep Copy: Required when you need full independence between the original and copied objects, such as when an object contains references to other objects that may be modified.
-                
-                //Risk with Shallow Copy: 
-                
-                //If the object has reference - type fields, changes made to those referenced objects in the copied object will affect the original object, which could lead to unintended side effects.
+            // Deep Copy: A deep copy creates a new object and also recursively copies all objects referenced by the original object.This ensures that the copied object is fully independent of the original.
+
+            // When to use:
+
+            //Shallow Copy: Useful when you don't need to copy objects that the original object references (e.g., immutable objects or if the references are not going to be modified).
+            // Deep Copy: Required when you need full independence between the original and copied objects, such as when an object contains references to other objects that may be modified.
+
+            //Risk with Shallow Copy: 
+
+            //If the object has reference - type fields, changes made to those referenced objects in the copied object will affect the original object, which could lead to unintended side effects.
+
+            #endregion
+
+            #region Question 4
+            //Look at the following code and determine the output. Explain why.
+
+            //==========================================================================================================================================
+
+            //class Department { public string Name; }
+            //  class Employee
+            //  {
+            //      public string Title;
+            //      public Department Dept;
+            //      public Employee ShallowCopy() => (Employee)this.MemberwiseClone();
+            //  }
+
+            //   var e1 = new Employee { Title = "Dev", Dept = new Department { Name = "IT" } };
+            //   var e2 = e1.ShallowCopy();
+            //   e2.Title = "QA";
+            //   e2.Dept.Name = "Testing";
+
+            //   Console.WriteLine($"{e1.Title} - {e1.Dept.Name}");
+            //   Console.WriteLine($"{e2.Title} - {e2.Dept.Name}");
+
+            //==========================================================================================================================================
+
+            //Output:
+            //    Dev - Testing
+            //    QA - Testing
+
+            //Explanation:
+
+            //Since "ShallowCopy()" uses "MemberwiseClone()", it creates a new "Employee" object, but the "Dept" field is a reference to the same "Department"
+            //object in both "e1" and "e2". So, when you change "Dept.Name" through "e2", it also changes in "e1" because both "e1" and "e2" point to the same "Department" object.However, the "Title" field is a value type(string), so it is copied,
+            //and changing "e2.Title" doesn't affect "e1.Title".
 
             #endregion
         }
