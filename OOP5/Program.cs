@@ -1,4 +1,8 @@
 ﻿using System.Diagnostics.Contracts;
+using System.Diagnostics.Metrics;
+using System.Drawing;
+using System.Reflection.Metadata;
+using System.Runtime.Intrinsics.X86;
 using static System.Net.Mime.MediaTypeNames;
 
 namespace OOP5
@@ -18,6 +22,92 @@ namespace OOP5
             //1. Loose Coupling:** Interfaces help decouple classes, as they define contracts without enforcing how the methods should be implemented.This allows flexibility and easier maintenance of code.
             //2. Polymorphism:** Interfaces enable polymorphism, allowing you to treat different classes that implement the same interface as if they were the same type.
             //3. Multiple Inheritance:** In C#, a class can implement multiple interfaces, thus allowing it to inherit multiple behaviors, unlike class inheritance which is limited to a single base class.
+
+            #endregion
+
+            #region Question 2
+
+            // Look at the following code and answer the questions below: 
+            //interface IEnglishSpeaker
+            //{
+            //void Greet();
+            //}
+
+            //interface IArabicSpeaker
+            //{
+            //void Greet();
+            //}
+
+            //class Translator : IEnglishSpeaker, IArabicSpeaker
+            //{
+            //    public void Greet()
+            //    {
+            //        Console.WriteLine("Hello / Ahlan");
+            //    }
+            //}
+
+            //==========================================================================================================================================
+
+            //a) What is the problem with this design? Both interfaces have a method called Greet() 
+            //    how does the class handle it currently?
+
+            //In this design, both IEnglishSpeaker and IArabicSpeaker interfaces have a method called Greet().
+            //Since both interfaces have the same method signature, the Translator class can implement the Greet() method only once
+            //which will handle both interfaces.However, it becomes unclear how to differentiate between the two Greet() methods for
+            //different languages(English and Arabic) without adding logic inside the method.
+
+            //==========================================================================================================================================
+
+            //b) How would you fix this so IEnglishSpeaker.Greet() says "Hello" and IArabicSpeaker.Greet() says "Ahlan" ?
+            //    What is this technique called ?
+
+            // You can use explicit interface implementation to solve this.This means you implement the interface methods separately for each interface:
+
+
+            //class Translator : IEnglishSpeaker, IArabicSpeaker
+            //        {
+            //            void IEnglishSpeaker.Greet()
+            //            {
+            //                Console.WriteLine("Hello");
+            //            }
+
+            //            void IArabicSpeaker.Greet()
+            //            {
+            //                Console.WriteLine("Ahlan");
+            //            }
+            //        }
+
+
+            // This technique is called "explicit interface implementation" With this, the methods are specifically tied to their respective interfaces
+            // and can be called accordingly.
+
+            //==========================================================================================================================================
+
+            //c) After applying your fix, can you call Greet() directly on a Translator object(e.g., translator.Greet()) ?
+
+            // No, you cannot call "Greet()" directly on a `Translator` object anymore because the method is explicitly implemented for the interfaces.
+            // You need to cast the "Translator" object to the appropriate interface to call the "Greet()" method.
+            
+            //Translator translator = new Translator();
+
+            //        ((IEnglishSpeaker) translator).Greet();  // Output: Hello
+            //        ((IArabicSpeaker) translator).Greet();   // Output: Ahlan
+
+            //        Translator : IEnglishSpeaker, IArabicSpeaker
+            //        {
+            //          void IEnglishSpeaker.Greet()
+            //        {
+            //            Console.WriteLine("Hello");
+            //        }
+            
+            //        void IArabicSpeaker.Greet()
+            //        {
+            //            Console.WriteLine("Ahlan");
+            //        }
+            //    }
+            
+            // Shallow Copy: A shallow copy creates a new object but does not create copies of objects referenced by the original object's fields. Instead,
+            // it copies references to those objects. This means changes to mutable objects in the shallow copy will reflect in the original object and vice versa.
 
             #endregion
         }
