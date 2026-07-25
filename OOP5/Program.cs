@@ -1,4 +1,5 @@
-﻿using System.Diagnostics.Contracts;
+﻿using OOP5.interface_file;
+using System.Diagnostics.Contracts;
 using System.Diagnostics.Metrics;
 using System.Drawing;
 using System.Reflection.Metadata;
@@ -161,6 +162,54 @@ namespace OOP5
             //Since "ShallowCopy()" uses "MemberwiseClone()", it creates a new "Employee" object, but the "Dept" field is a reference to the same "Department"
             //object in both "e1" and "e2". So, when you change "Dept.Name" through "e2", it also changes in "e1" because both "e1" and "e2" point to the same "Department" object.However, the "Title" field is a value type(string), so it is copied,
             //and changing "e2.Title" doesn't affect "e1.Title".
+
+            #endregion
+
+            #region Part 02 Practical (Extending the Movie Ticket Booking System)
+
+            //// a. Create a Cinema and open it
+            //var cinema = new Cinema();
+            //Console.WriteLine("=== Cinema Opened ===");
+
+            //// b. Create one of each ticket type with hardcoded data and book them
+            //var standardTicket = new Ticket { MovieName = "Inception", TicketType = "Standard" };
+            //var vipTicket = new Ticket { MovieName = "Avengers", TicketType = "VIP" };
+            //var imaxTicket = new Ticket { MovieName = "Dune", TicketType = "IMAX" };
+
+            //standardTicket.Book();
+            //vipTicket.Book();
+            //imaxTicket.Book();
+
+            //cinema.AddTicket(standardTicket);
+            //cinema.AddTicket(vipTicket);
+            //cinema.AddTicket(imaxTicket);
+
+            //// c. Print all tickets
+            //Console.WriteLine("--- All Tickets ---");
+            //cinema.PrintAllTickets();
+
+            //// d. Clone a VIP ticket, change the clone's movie name, and print both
+            //var clonedTicket = (Ticket)vipTicket.Clone();
+            //clonedTicket.MovieName = "Interstellar";
+
+            //Console.WriteLine("\\n--- Clone Test ---");
+            //Console.WriteLine("Original:");
+            //vipTicket.PrintDetails();
+            //Console.WriteLine("Clone:");
+            //clonedTicket.PrintDetails();
+
+            //// e. Cancel one ticket and reprint it
+            //standardTicket.Cancel();
+            //Console.WriteLine("\\n--- After Cancellation ---");
+            //standardTicket.PrintDetails();
+
+            //// f. Use the utility method to print an array of printable tickets
+            //var tickets = new IPrintable[] { standardTicket, vipTicket, imaxTicket };
+            //Console.WriteLine("\\n--- BookingHelper.PrintAll ---");
+            //BookingHelper.PrintAll(tickets);
+
+            //// g. Close the Cinema
+            //Console.WriteLine("\\n=== Cinema Closed ===");
 
             #endregion
         }
