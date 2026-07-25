@@ -87,7 +87,7 @@ namespace OOP5
 
             // No, you cannot call "Greet()" directly on a `Translator` object anymore because the method is explicitly implemented for the interfaces.
             // You need to cast the "Translator" object to the appropriate interface to call the "Greet()" method.
-            
+
             //Translator translator = new Translator();
 
             //        ((IEnglishSpeaker) translator).Greet();  // Output: Hello
@@ -99,15 +99,31 @@ namespace OOP5
             //        {
             //            Console.WriteLine("Hello");
             //        }
-            
+
             //        void IArabicSpeaker.Greet()
             //        {
             //            Console.WriteLine("Ahlan");
             //        }
             //    }
-            
+
             // Shallow Copy: A shallow copy creates a new object but does not create copies of objects referenced by the original object's fields. Instead,
             // it copies references to those objects. This means changes to mutable objects in the shallow copy will reflect in the original object and vice versa.
+
+            #endregion
+
+            #region Question 3
+            //Explain the difference between a shallow copy and a deep copy.When would you use each one? What is the risk of using a shallow copy when the object has reference - type fields ?
+
+                // Deep Copy: A deep copy creates a new object and also recursively copies all objects referenced by the original object.This ensures that the copied object is fully independent of the original.
+                
+                // When to use:
+                
+                //Shallow Copy: Useful when you don't need to copy objects that the original object references (e.g., immutable objects or if the references are not going to be modified).
+                // Deep Copy: Required when you need full independence between the original and copied objects, such as when an object contains references to other objects that may be modified.
+                
+                //Risk with Shallow Copy: 
+                
+                //If the object has reference - type fields, changes made to those referenced objects in the copied object will affect the original object, which could lead to unintended side effects.
 
             #endregion
         }
